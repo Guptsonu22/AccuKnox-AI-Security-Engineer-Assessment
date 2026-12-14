@@ -1,0 +1,9 @@
+flowchart LR
+    Docs["Internal Policy & Runbook Docs"] --> Split["Chunker (512 tokens) + ACL Metadata"]
+    Split --> Embed["VPC Embedding Model"]
+    Embed -->|"Dense + Sparse + ACL Payload"| Qdrant[("Qdrant Cluster (HNSW + SQ8)")]
+    UserQ["Employee Query + Verified JWT"] --> Embed
+    Embed -->|"Pre-Filtered ANN Search"| Qdrant
+    Qdrant -->|"Top-K Authorized Chunks + Citations"| Rerank["Reranker & Prompt Builder"]
+    Rerank --> LLM["LLM Inference"]
+    LLM --> Out["Grounded Answer + Verified Sources"]

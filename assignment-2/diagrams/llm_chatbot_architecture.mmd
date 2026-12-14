@@ -1,0 +1,16 @@
+flowchart TB
+    User["User / Client Browser"] --> FE["Frontend Interface (React / Next.js + SSE)"]
+    FE -->|"HTTPS + JWT"| GW["API Gateway & Rate Limiter"]
+    GW --> Auth["AuthN & AuthZ (OIDC / RBAC)"]
+    Auth --> API["Backend Orchestrator (FastAPI)"]
+    API --> InputGuard["Input Guard & PII Masking"]
+    API --> ConvMgr["Conversation & Context Manager"]
+    InputGuard --> Embed["Embedding Generator"]
+    Embed -->|"Vector + ACL Filter"| VecDB[("Vector Database (Qdrant / pgvector)")]
+    VecDB -->|"Authorized Chunks"| RAG["RAG Grounding & Reranker"]
+    ConvMgr --> PromptEng["Prompt Builder (Delimited Context)"]
+    RAG --> PromptEng
+    PromptEng -->|"Vaulted API Key"| LLM["LLM Provider API"]
+    LLM --> OutGuard["Output Sanitizer & Schema Validator"]
+    OutGuard --> FE
+    API -.-> Obs["Monitoring & Redacted Audit Logs"]

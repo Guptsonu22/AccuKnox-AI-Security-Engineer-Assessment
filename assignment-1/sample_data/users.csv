@@ -1,0 +1,12 @@
+name,email
+Alice Johnson,alice.johnson@example.com
+Bob Smith,bob.smith@example.org
+Priya Sharma,priya.sharma@example.net
+  Rohan Verma  ,  ROHAN.VERMA@EXAMPLE.COM  
+Alice Duplicate,ALICE.JOHNSON@example.com
+Bob Twin,bob.smith@example.org
+,missing.name@example.com
+No Email User,
+Bad Email Format,not-an-email
+Invalid Double Dot,user@example..com
+Ananya Das,ananya.das@example.edu

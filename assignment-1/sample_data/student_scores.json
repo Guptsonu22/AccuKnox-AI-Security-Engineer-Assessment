@@ -1,0 +1,13 @@
+{
+  "assessment": "Python & AI Security Fundamentals Quiz",
+  "max_score": 100,
+  "students": [
+    {"student_id": "STU-101", "name": "Aarav Mehta", "score": 88.5},
+    {"student_id": "STU-102", "name": "Diya Nair", "score": 94.0},
+    {"student_id": "STU-103", "name": "Kabir Joshi", "score": 76.0},
+    {"student_id": "STU-104", "name": "Meera Iyer", "score": 91.5},
+    {"student_id": "STU-105", "name": "Rohan Kapoor", "score": 68.0},
+    {"student_id": "STU-106", "name": "Sneha Kulkarni", "score": 84.0},
+    {"student_id": "STU-107", "name": "Vikram Rao", "score": 79.5}
+  ]
+}
